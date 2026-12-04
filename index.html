@@ -84,15 +84,27 @@
     header p.tagline {
       font-size: 0.98rem;
       color: var(--muted);
-      margin-top: 0.3rem;
+      margin-top: 0.35rem;
       max-width: 480px;
       margin-inline: auto;
+    }
+
+    .daily-drop-pill {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
     }
 
     /* Countdown Banner */
     .countdown-card {
       max-width: 720px;
-      margin: 1.4rem auto 0;
+      margin: 1.3rem auto 0;
       background: rgba(19, 28, 49, 0.9);
       border: 1px solid rgba(99, 102, 241, 0.4);
       border-radius: 18px;
@@ -152,13 +164,30 @@
       padding: 1.4rem;
     }
 
+    .sec-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
     .sec-tag {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--teal);
-      margin-bottom: 0.25rem;
+    }
+
+    .edition-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
     }
 
     section h2 {
@@ -174,7 +203,7 @@
     }
 
     /* Buttons & Inputs */
-    button, .btn-link {
+    button {
       cursor: pointer;
       border: none;
       border-radius: 12px;
@@ -185,7 +214,6 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      text-decoration: none;
     }
 
     button:active {
@@ -275,8 +303,6 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 18px;
       padding: 1.35rem;
-      position: relative;
-      overflow: hidden;
       margin-bottom: 0.9rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
@@ -436,7 +462,6 @@
       margin-top: 0.25rem;
     }
 
-    /* Confetti Canvas */
     #confetti {
       position: fixed;
       inset: 0;
@@ -452,7 +477,8 @@
     <img src="./IMG_6594.jpeg" alt="Youth Vision Logo" class="hero-logo" />
     <div><span class="badge">Youth in Focus • Future in Motion</span></div>
     <h1>Youth Vision</h1>
-    <p class="tagline">A youth-led community turning bold student ideas, debate, and creativity into real action.</p>
+    <p class="tagline" id="dailySpark">Turn bold ideas, debate, and creativity into real-world youth impact.</p>
+    <div class="daily-drop-pill" id="dailyDateLabel">✨ Daily Drop</div>
 
     <div class="countdown-card">
       <div class="countdown-title" id="countdownStatus">🚀 Registrations Open Dec 9 – Dec 15, 2026</div>
@@ -479,30 +505,37 @@
   </header>
 
   <main class="container">
-    <!-- 1. Interactive Wing Matcher Quiz -->
+    <!-- 1. Daily Rotating Quiz -->
     <section>
-      <div class="sec-tag">Interactive Quiz</div>
-      <h2>⚡ Find Your Youth Vision Wing</h2>
-      <p class="sec-sub">Answer 4 quick questions to unlock your custom Youth Vision Member Pass.</p>
+      <div class="sec-header-row">
+        <span class="sec-tag">Daily Challenge</span>
+        <span class="edition-chip" id="quizEdition">New Quiz Daily</span>
+      </div>
+      <h2>⚡ Today's Youth Vision Wing Quiz</h2>
+      <p class="sec-sub">Fresh questions every 24 hours—unlock today's custom Member Pass.</p>
       <div id="quizContainer"></div>
     </section>
 
-    <!-- 2. Daily Youth Hot-Take Poll -->
+    <!-- 2. Daily Rotating Hot-Take Poll -->
     <section>
-      <div class="sec-tag">Community Pulse</div>
-      <h2>🔥 Youth Hot-Take Poll</h2>
-      <p class="sec-sub">Tap your stance to see where the Youth Vision community stands today.</p>
-      <div class="poll-question">
-        “Should high school students have a formal voting seat on city youth & education councils?”
+      <div class="sec-header-row">
+        <span class="sec-tag">Daily Debate</span>
+        <span class="edition-chip">Resets Midnight</span>
       </div>
+      <h2>🔥 Hot-Take Poll of the Day</h2>
+      <p class="sec-sub">Cast your stance on today's youth policy or culture debate.</p>
+      <div class="poll-question" id="pollQuestion"></div>
       <div id="pollContainer"></div>
     </section>
 
     <!-- 3. Core Team & Open Leadership Roles -->
     <section>
-      <div class="sec-tag">Leadership & Recruitment</div>
+      <div class="sec-header-row">
+        <span class="sec-tag">Leadership & Recruitment</span>
+        <span class="edition-chip">Dec 9–15 Intake</span>
+      </div>
       <h2>👥 Meet the Squad & Open Roles</h2>
-      <p class="sec-sub">Core team leads and leadership spots opening in the Dec 9–15 intake.</p>
+      <p class="sec-sub">Core team leads and open leadership spots for Youth Vision.</p>
       <div class="cards-grid">
         <div class="role-card">
           <div>
@@ -539,8 +572,24 @@
   </main>
 
   <script>
-    // Replace this URL with your Google Form link whenever it's ready!
     const REGISTRATION_URL = "mailto:me.zain0809@gmail.com?subject=Youth%20Vision%20Application";
+
+    // Daily Date Key & Seed (Automatically changes every calendar day)
+    const nowObj = new Date();
+    const dayKey = `${nowObj.getFullYear()}-${nowObj.getMonth() + 1}-${nowObj.getDate()}`;
+    const daySeed = Math.floor(Date.now() / 86400000);
+    const formattedDate = nowObj.toLocaleDateString("en-IN", { weekday: "short", month: "short", day: "numeric" });
+
+    // Daily Sparks
+    const dailySparks = [
+      "Turn bold ideas, debate, and creativity into real-world youth impact.",
+      "Young voices don't wait for permission—they build the future now.",
+      "Sharp policy, bold visuals, and fearless student leadership in motion.",
+      "From classroom ideas to city-wide change: Youth Vision is live.",
+      "Every big movement starts with one student speaking up."
+    ];
+    document.getElementById("dailySpark").textContent = dailySparks[daySeed % dailySparks.length];
+    document.getElementById("dailyDateLabel").textContent = `✨ ${formattedDate} Edition • Refreshes Daily`;
 
     // 1. Live Countdown to Dec 9, 2026
     const targetDate = new Date("2026-12-09T00:00:00+05:30").getTime();
@@ -567,7 +616,7 @@
     setInterval(updateTimer, 1000);
     updateTimer();
 
-    // 2. Confetti Effect
+    // 2. Confetti
     function fireConfetti() {
       const canvas = document.getElementById("confetti");
       const ctx = canvas.getContext("2d");
@@ -601,9 +650,7 @@
 
     function handleRegister() {
       fireConfetti();
-      setTimeout(() => {
-        window.location.href = REGISTRATION_URL;
-      }, 650);
+      setTimeout(() => { window.location.href = REGISTRATION_URL; }, 650);
     }
 
     function applyRole(roleName) {
@@ -613,45 +660,135 @@
       }, 600);
     }
 
-    // 3. Interactive Wing Matcher Quiz
-    const questions = [
+    // 3. Daily Rotating Quiz Sets (Rotates automatically every day)
+    const dailyQuizSets = [
       {
-        q: "1. Your squad is launching a major youth summit. What do you claim first?",
-        opts: [
-          { text: "🎤 Moderating the debate floor & drafting the agenda", wing: "policy" },
-          { text: "🎨 Designing the posters, reels & visual aesthetic", wing: "media" },
-          { text: "📢 Getting 100+ students signed up & hyping the crowd", wing: "outreach" },
-          { text: "💻 Building the event website, QR passes & live polls", wing: "tech" }
+        theme: "Summit Launch Edition",
+        questions: [
+          {
+            q: "1. Your squad is launching a major youth summit. What do you claim first?",
+            opts: [
+              { text: "🎤 Moderating the debate floor & drafting the agenda", wing: "policy" },
+              { text: "🎨 Designing the posters, reels & visual aesthetic", wing: "media" },
+              { text: "📢 Getting 100+ students signed up & hyping the crowd", wing: "outreach" },
+              { text: "💻 Building the event website, QR passes & live polls", wing: "tech" }
+            ]
+          },
+          {
+            q: "2. Pick your ideal weekend power move:",
+            opts: [
+              { text: "Winning Best Delegate with a clutch Point of Order", wing: "policy" },
+              { text: "Editing a clean pop-collage graphic until it's 10/10", wing: "media" },
+              { text: "Connecting student leaders across different schools", wing: "outreach" },
+              { text: "Shipping a web app straight to your iPhone home screen", wing: "tech" }
+            ]
+          },
+          {
+            q: "3. Which superpower fits your style best?",
+            opts: [
+              { text: "Sharp arguments & rapid-fire rebuttals", wing: "policy" },
+              { text: "Turning raw ideas into scroll-stopping visuals", wing: "media" },
+              { text: "High-energy leadership & team coordination", wing: "outreach" },
+              { text: "Turning complex problems into smooth digital tools", wing: "tech" }
+            ]
+          },
+          {
+            q: "4. What should Youth Vision's next big drop be?",
+            opts: [
+              { text: "A youth policy whitepaper & mock parliament", wing: "policy" },
+              { text: "A documentary & spotlight series on young builders", wing: "media" },
+              { text: "Inter-school roundtables & volunteer drives", wing: "outreach" },
+              { text: "An interactive Youth Vision mobile hub", wing: "tech" }
+            ]
+          }
         ]
       },
       {
-        q: "2. Pick your ideal weekend power move:",
-        opts: [
-          { text: "Winning Best Delegate with a clutch Point of Order", wing: "policy" },
-          { text: "Editing a clean pop-collage graphic until it's 10/10", wing: "media" },
-          { text: "Connecting student leaders across different schools", wing: "outreach" },
-          { text: "Shipping a web app straight to your iPhone home screen", wing: "tech" }
+        theme: "Crisis & Strategy Edition",
+        questions: [
+          {
+            q: "1. Breaking news hits 10 minutes before your event starts! How do you react?",
+            opts: [
+              { text: "📜 Rewrite the committee crisis directive on the spot", wing: "policy" },
+              { text: "📸 Drop an urgent breaking-news graphic for socials", wing: "media" },
+              { text: "📣 Rally the speakers & keep the audience hyped", wing: "outreach" },
+              { text: "⚡ Push a live alert banner straight onto the app", wing: "tech" }
+            ]
+          },
+          {
+            q: "2. Which app on your phone gets the most screen time?",
+            opts: [
+              { text: "World news feeds, notes & speech drafts", wing: "policy" },
+              { text: "Canva, CapCut & photo editing tools", wing: "media" },
+              { text: "Group chats, DMs & event invite lists", wing: "outreach" },
+              { text: "GitHub, Safari web apps & coding sandboxes", wing: "tech" }
+            ]
+          },
+          {
+            q: "3. Your team disagrees on a project direction. You:",
+            opts: [
+              { text: "Structure a clean vote and mediate a consensus", wing: "policy" },
+              { text: "Mock up two visual concepts so everyone can see it", wing: "media" },
+              { text: "Talk 1-on-1 with each teammate to align energy", wing: "outreach" },
+              { text: "Build a quick prototype to test what actually works", wing: "tech" }
+            ]
+          },
+          {
+            q: "4. Pick your Youth Vision signature badge:",
+            opts: [
+              { text: "⚖️ Chief Strategist", wing: "policy" },
+              { text: "🎬 Creative Director", wing: "media" },
+              { text: "🌍 Community Catalyst", wing: "outreach" },
+              { text: "🚀 Lead Architect", wing: "tech" }
+            ]
+          }
         ]
       },
       {
-        q: "3. Which superpower fits your style best?",
-        opts: [
-          { text: "Sharp arguments & rapid-fire rebuttals", wing: "policy" },
-          { text: "Turning raw ideas into scroll-stopping visuals", wing: "media" },
-          { text: "High-energy leadership & team coordination", wing: "outreach" },
-          { text: "Turning complex problems into smooth digital tools", wing: "tech" }
-        ]
-      },
-      {
-        q: "4. What should Youth Vision's next big drop be?",
-        opts: [
-          { text: "A youth policy whitepaper & mock parliament", wing: "policy" },
-          { text: "A documentary & spotlight series on young builders", wing: "media" },
-          { text: "Inter-school roundtables & volunteer drives", wing: "outreach" },
-          { text: "An interactive Youth Vision mobile hub", wing: "tech" }
+        theme: "Future Builders Edition",
+        questions: [
+          {
+            q: "1. If Youth Vision got ₹1 Lakh for one student initiative, you'd fund:",
+            opts: [
+              { text: "A city-wide Youth Parliament & MUN scholarship", wing: "policy" },
+              { text: "A studio setup for student creators & podcasters", wing: "media" },
+              { text: "Free leadership bootcamps across 20 schools", wing: "outreach" },
+              { text: "An AI & coding lab for teen innovators", wing: "tech" }
+            ]
+          },
+          {
+            q: "2. What makes a campaign go viral in your eyes?",
+            opts: [
+              { text: "A bold, undeniable truth backed by real facts", wing: "policy" },
+              { text: "Colors, typography, and music that hit instantly", wing: "media" },
+              { text: "Friends tagging friends and showing up IRL", wing: "outreach" },
+              { text: "An interactive quiz or pass everyone wants to share", wing: "tech" }
+            ]
+          },
+          {
+            q: "3. In a group project, everyone knows you as the person who:",
+            opts: [
+              { text: "Presents the final pitch and crushes Q&A", wing: "policy" },
+              { text: "Makes the slides and posters look like an agency made them", wing: "media" },
+              { text: "Organizes the timeline and keeps everyone on track", wing: "outreach" },
+              { text: "Automates the boring parts and fixes every tech glitch", wing: "tech" }
+            ]
+          },
+          {
+            q: "4. Your personal motto for 2026–2027:",
+            opts: [
+              { text: "Speak with clarity, lead with purpose.", wing: "policy" },
+              { text: "Create what makes people stop scrolling.", wing: "media" },
+              { text: "Alone we go fast, together we go far.", wing: "outreach" },
+              { text: "Don't just use the future—code it.", wing: "tech" }
+            ]
+          }
         ]
       }
     ];
+
+    const todayQuiz = dailyQuizSets[daySeed % dailyQuizSets.length];
+    document.getElementById("quizEdition").textContent = todayQuiz.theme;
 
     const wingProfiles = {
       policy: {
@@ -675,14 +812,15 @@
     let qIndex = 0;
     let scores = { policy: 0, media: 0, outreach: 0, tech: 0 };
     let playerName = localStorage.getItem("yv_pass_name") || "";
-    let savedWing = localStorage.getItem("yv_pass_wing") || "";
+    let savedPassDay = localStorage.getItem("yv_pass_day") || "";
+    let savedWing = savedPassDay === dayKey ? (localStorage.getItem("yv_pass_wing") || "") : "";
 
     function renderQuiz() {
       const box = document.getElementById("quizContainer");
 
       if (savedWing && wingProfiles[savedWing]) {
         const profile = wingProfiles[savedWing];
-        const passCode = "YV-" + Math.abs((playerName || "MEMBER").split("").reduce((a, c) => a + c.charCodeAt(0), 104));
+        const passCode = `YV-${daySeed % 100}-${Math.abs((playerName || "YV").split("").reduce((a, c) => a + c.charCodeAt(0), 104))}`;
         box.innerHTML = `
           <div class="member-pass">
             <div class="pass-top">
@@ -696,22 +834,22 @@
             <div class="pass-wing">⚡ ${profile.title}</div>
             <p class="pass-desc">${profile.desc}</p>
           </div>
-          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.8rem;">📸 Screenshot your pass and tag <strong>@GEM.YOUTH</strong>!</p>
-          <button class="btn-secondary" style="width:100%;" onclick="resetQuiz()">↻ Retake Quiz</button>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.8rem;">📸 Screenshot today's pass & tag <strong>@GEM.YOUTH</strong> • New quiz unlocks tomorrow!</p>
+          <button class="btn-secondary" style="width:100%;" onclick="resetQuiz()">↻ Retake Today's Quiz</button>
         `;
         return;
       }
 
       if (qIndex === 0 && !playerName) {
         box.innerHTML = `
-          <input type="text" id="nameInput" placeholder="Enter your first name for your Member Pass..." />
-          <button class="btn-glow" onclick="startQuiz()">Start Wing Quiz →</button>
+          <input type="text" id="nameInput" placeholder="Enter your first name for today's Member Pass..." />
+          <button class="btn-glow" onclick="startQuiz()">Start Today's Quiz →</button>
         `;
         return;
       }
 
-      const current = questions[qIndex];
-      const pct = ((qIndex + 1) / questions.length) * 100;
+      const current = todayQuiz.questions[qIndex];
+      const pct = ((qIndex + 1) / todayQuiz.questions.length) * 100;
       box.innerHTML = `
         <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
         <div class="quiz-q">${current.q}</div>
@@ -733,10 +871,11 @@
     function pickOption(wing) {
       scores[wing]++;
       qIndex++;
-      if (qIndex >= questions.length) {
+      if (qIndex >= todayQuiz.questions.length) {
         const topWing = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
         savedWing = topWing;
         localStorage.setItem("yv_pass_wing", topWing);
+        localStorage.setItem("yv_pass_day", dayKey);
         fireConfetti();
       }
       renderQuiz();
@@ -746,45 +885,88 @@
       qIndex = 0;
       scores = { policy: 0, media: 0, outreach: 0, tech: 0 };
       savedWing = "";
-      playerName = "";
       localStorage.removeItem("yv_pass_wing");
-      localStorage.removeItem("yv_pass_name");
+      localStorage.removeItem("yv_pass_day");
       renderQuiz();
     }
 
-    // 4. Interactive Hot-Take Poll
-    let pollVotes = JSON.parse(localStorage.getItem("yv_poll_votes")) || { yes: 38, no: 11 };
-    let userVoted = localStorage.getItem("yv_user_voted") || "";
+    // 4. Daily Rotating Hot-Take Polls
+    const dailyPolls = [
+      {
+        q: "“Should high school students have a formal voting seat on city youth & education councils?”",
+        yesLabel: "Strongly Agree — Youth deserve real voice",
+        noLabel: "Advisory Only — Keep voting to elected boards",
+        baseYes: 38,
+        baseNo: 11
+      },
+      {
+        q: "“Should AI tools like Gemini & ChatGPT be allowed during school research projects?”",
+        yesLabel: "Yes — Teach smart AI literacy early",
+        noLabel: "No — Keep research 100% traditional",
+        baseYes: 44,
+        baseNo: 15
+      },
+      {
+        q: "“Is Model UN & public speaking more useful for real life than traditional memorization exams?”",
+        yesLabel: "100% Yes — Real-world confidence wins",
+        noLabel: "Both Matter — Balance theory with speaking",
+        baseYes: 51,
+        baseNo: 19
+      },
+      {
+        q: "“Should schools dedicate one full afternoon every week to student-run clubs & social projects?”",
+        yesLabel: "Yes — Hands-on leadership builds skills",
+        noLabel: "No — Keep clubs after school hours",
+        baseYes: 47,
+        baseNo: 12
+      },
+      {
+        q: "“Can teen-led digital communities create just as much real-world impact as adult NGOs?”",
+        yesLabel: "Yes — Youth move faster & connect better",
+        noLabel: "Only with Mentors — Needs adult backing",
+        baseYes: 42,
+        baseNo: 16
+      }
+    ];
+
+    const todayPoll = dailyPolls[daySeed % dailyPolls.length];
+    document.getElementById("pollQuestion").textContent = todayPoll.q;
+
+    const pollStorageKey = `yv_poll_${dayKey}`;
+    let savedPollState = JSON.parse(localStorage.getItem(pollStorageKey)) || {
+      yes: todayPoll.baseYes,
+      no: todayPoll.baseNo,
+      voted: ""
+    };
 
     function renderPoll() {
-      const total = pollVotes.yes + pollVotes.no;
-      const yesPct = Math.round((pollVotes.yes / total) * 100);
+      const total = savedPollState.yes + savedPollState.no;
+      const yesPct = Math.round((savedPollState.yes / total) * 100);
       const noPct = 100 - yesPct;
-      const box = document.getElementById("pollContainer");
+      const voted = savedPollState.voted;
 
-      box.innerHTML = `
+      document.getElementById("pollContainer").innerHTML = `
         <button class="poll-choice" onclick="votePoll('yes')">
-          <div class="poll-fill" style="width:${userVoted ? yesPct : 0}%"></div>
-          <span class="poll-label">${userVoted === 'yes' ? '✅ ' : ''}Strongly Agree — Youth deserve real voice</span>
-          <span class="poll-pct">${userVoted ? yesPct + '%' : 'Vote'}</span>
+          <div class="poll-fill" style="width:${voted ? yesPct : 0}%"></div>
+          <span class="poll-label">${voted === 'yes' ? '✅ ' : ''}${todayPoll.yesLabel}</span>
+          <span class="poll-pct">${voted ? yesPct + '%' : 'Vote'}</span>
         </button>
         <button class="poll-choice" onclick="votePoll('no')">
-          <div class="poll-fill pink" style="width:${userVoted ? noPct : 0}%"></div>
-          <span class="poll-label">${userVoted === 'no' ? '✅ ' : ''}Advisory Only — Keep voting to elected boards</span>
-          <span class="poll-pct">${userVoted ? noPct + '%' : 'Vote'}</span>
+          <div class="poll-fill pink" style="width:${voted ? noPct : 0}%"></div>
+          <span class="poll-label">${voted === 'no' ? '✅ ' : ''}${todayPoll.noLabel}</span>
+          <span class="poll-pct">${voted ? noPct + '%' : 'Vote'}</span>
         </button>
         <div style="font-size:0.78rem; color:var(--muted); margin-top:0.35rem;">
-          ${total} youth votes cast ${userVoted ? '• Thanks for voting!' : '• Tap an option to reveal results'}
+          ${total} youth votes today ${voted ? '• Come back tomorrow for a new debate!' : '• Tap an option to reveal today\'s results'}
         </div>
       `;
     }
 
     function votePoll(choice) {
-      if (!userVoted) {
-        pollVotes[choice]++;
-        userVoted = choice;
-        localStorage.setItem("yv_poll_votes", JSON.stringify(pollVotes));
-        localStorage.setItem("yv_user_voted", choice);
+      if (!savedPollState.voted) {
+        savedPollState[choice]++;
+        savedPollState.voted = choice;
+        localStorage.setItem(pollStorageKey, JSON.stringify(savedPollState));
         fireConfetti();
         renderPoll();
       }

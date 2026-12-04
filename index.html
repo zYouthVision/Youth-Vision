@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="apple-touch-icon" href="./IMG_6594.jpeg">
-<link rel="icon" type="image/jpeg" href="./IMG_6594.jpeg">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Youth Vision — Youth in Focus, Future in Motion</title>
+  <link rel="apple-touch-icon" href="./IMG_6594.jpeg" />
+  <link rel="icon" type="image/jpeg" href="./IMG_6594.jpeg" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#6366f1" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
       --bg: #0b1120;
@@ -15,7 +17,7 @@
       --surface-light: #1e293b;
       --primary: #6366f1;
       --primary-hover: #4f46e5;
-      --accent: #f43f5e;
+      --pink: #ec4899;
       --teal: #14b8a6;
       --amber: #f59e0b;
       --text: #f8fafc;
@@ -28,666 +30,768 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 4rem;
+      line-height: 1.55;
+      padding-bottom: 4.5rem;
     }
 
-    /* Header & Hero */
+    /* Hero Section */
     header {
-      background: linear-gradient(135deg, #312e81 0%, #6366f1 50%, #ec4899 100%);
-      padding: 2.5rem 1.25rem;
+      background: radial-gradient(circle at top, #312e81 0%, #131c31 65%, var(--bg) 100%);
+      padding: 2.75rem 1.25rem 2rem;
       text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+      margin-bottom: 0.9rem;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
-      padding: 0.3rem 0.9rem;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #c7d2fe;
+      padding: 0.28rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
     header h1 {
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #c7d2fe, #f9a8d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     header p.tagline {
-      font-size: 1.05rem;
-      opacity: 0.92;
-      margin-top: 0.35rem;
-      font-weight: 500;
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      max-width: 480px;
+      margin-inline: auto;
     }
 
-    /* Stats Bar */
-    .stats-bar {
-      max-width: 960px;
-      margin: -1.5rem auto 2rem;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
+    /* Countdown Banner */
+    .countdown-card {
+      max-width: 720px;
+      margin: 1.4rem auto 0;
+      background: rgba(19, 28, 49, 0.9);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      border-radius: 18px;
+      padding: 1.15rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    }
-
-    .stat-num {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #818cf8;
-    }
-
-    .stat-label {
+    .countdown-title {
       font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .timer-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.25rem;
+    }
+
+    .timer-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .timer-label {
+      font-size: 0.68rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
-    /* Main Layout */
+    /* Container & Sections */
     .container {
-      max-width: 960px;
-      margin: 0 auto;
+      max-width: 720px;
+      margin: 1.5rem auto 0;
       padding: 0 1rem;
       display: flex;
       flex-direction: column;
-      gap: 2.25rem;
+      gap: 1.6rem;
     }
 
     section {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.5rem;
+      border-radius: 20px;
+      padding: 1.4rem;
     }
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.35rem;
+    .sec-tag {
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+
+    section h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .sec-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
     }
 
     /* Buttons & Inputs */
-    button {
+    button, .btn-link {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: 0.2s ease;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
     }
 
-    .btn-primary {
-      background: var(--primary);
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-glow {
+      width: 100%;
+      padding: 0.82rem 1.2rem;
+      background: linear-gradient(135deg, var(--primary), var(--pink));
       color: #fff;
-      padding: 0.6rem 1.1rem;
-      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
+    .btn-secondary {
+      background: var(--surface-light);
       color: var(--text);
-      padding: 0.45rem 0.85rem;
-      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
     }
 
-    .btn-outline.active,
-    .btn-outline:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    input, select, textarea {
+    input[type="text"] {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.65rem 0.85rem;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      margin-bottom: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input[type="text"]:focus {
       outline: none;
       border-color: var(--primary);
     }
 
-    /* Add Vision Form */
-    .form-box {
-      background: var(--surface-light);
-      padding: 1.1rem;
-      border-radius: 14px;
-      margin-bottom: 1.25rem;
-      display: none;
-    }
-
-    .form-box.open {
-      display: block;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 0.75rem;
-    }
-
-    /* Vision Cards Grid */
-    .vision-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 1rem;
-    }
-
-    .vision-card {
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
-    }
-
-    .delete-btn {
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 0.15rem 0.4rem;
-    }
-
-    .delete-btn:hover {
-      color: var(--accent);
-    }
-
-    .vision-card h3 {
-      font-size: 1.08rem;
-      margin-top: 0.4rem;
-    }
-
-    .checklist {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .checklist li {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      cursor: pointer;
-    }
-
-    .checklist li.done {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .checklist input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      accent-color: var(--teal);
-    }
-
-    .progress-wrap {
+    /* Wing Quiz */
+    .quiz-progress {
+      height: 6px;
       background: var(--bg);
-      height: 7px;
       border-radius: 999px;
       overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--teal));
-      transition: width 0.25s ease;
-    }
-
-    /* Skill Compass */
-    .track-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
       margin-bottom: 1rem;
     }
 
-    .track-panel {
-      background: var(--surface-light);
-      border-radius: 14px;
-      padding: 1.2rem;
-      border: 1px solid var(--border);
+    .quiz-progress-bar {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.3s ease;
     }
 
-    .track-panel h3 {
-      color: #38bdf8;
-      margin-bottom: 0.4rem;
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
     }
 
-    .track-meta {
-      margin: 0.75rem 0 1rem;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    /* Community Wall */
-    .idea-list {
+    .quiz-options {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      margin-top: 1rem;
+      gap: 0.6rem;
     }
 
-    .idea-item {
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
       background: var(--surface-light);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    /* Member Pass Result */
+    .member-pass {
+      background: linear-gradient(145deg, #1e1b4b 0%, #312e81 45%, #831843 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      padding: 1.35rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .pass-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .idea-author {
-      font-size: 0.78rem;
-      color: var(--teal);
-      font-weight: 600;
+    .pass-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pass-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .pass-id {
+      font-family: monospace;
+      font-size: 0.8rem;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      color: #c7d2fe;
+    }
+
+    .pass-name {
+      font-size: 1.45rem;
+      font-weight: 800;
       margin-bottom: 0.2rem;
     }
 
-    .upvote-btn {
-      background: var(--bg);
+    .pass-wing {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.25);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      color: #5eead4;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .pass-desc {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    /* Hot-Take Poll */
+    .poll-question {
+      background: var(--surface-light);
+      border-left: 4px solid var(--amber);
+      padding: 0.95rem 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    .poll-choice {
+      width: 100%;
+      background: var(--surface-light);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.45rem 0.8rem;
-      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.65rem;
+      position: relative;
+      overflow: hidden;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.85rem;
-      white-space: nowrap;
+      text-align: left;
     }
 
-    .upvote-btn:hover {
-      border-color: var(--amber);
-      color: var(--amber);
+    .poll-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(99, 102, 241, 0.28);
+      z-index: 0;
+      transition: width 0.45s ease;
     }
 
-    @media (max-width: 600px) {
-      .stats-bar {
-        grid-template-columns: 1fr;
-      }
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+    .poll-fill.pink {
+      background: rgba(236, 72, 153, 0.28);
+    }
+
+    .poll-label, .poll-pct {
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Team & Open Roles */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .role-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .role-card.open-role {
+      border-style: dashed;
+      border-color: rgba(99, 102, 241, 0.65);
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #a5b4fc;
+      margin-bottom: 0.45rem;
+    }
+
+    .role-pill.hiring {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+    }
+
+    .role-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .role-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Confetti Canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
     }
   </style>
 </head>
 <body>
+  <canvas id="confetti"></canvas>
 
   <header>
-    <span class="badge">Youth in Focus • Future in Motion</span>
+    <img src="./IMG_6594.jpeg" alt="Youth Vision Logo" class="hero-logo" />
+    <div><span class="badge">Youth in Focus • Future in Motion</span></div>
     <h1>Youth Vision</h1>
-    <p class="tagline" id="dailySpark">Turn bold ideas into real-world impact, one step at a time.</p>
+    <p class="tagline">A youth-led community turning bold student ideas, debate, and creativity into real action.</p>
+
+    <div class="countdown-card">
+      <div class="countdown-title" id="countdownStatus">🚀 Registrations Open Dec 9 – Dec 15, 2026</div>
+      <div class="timer-grid">
+        <div class="timer-box">
+          <div class="timer-num" id="tDays">00</div>
+          <div class="timer-label">Days</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tHours">00</div>
+          <div class="timer-label">Hours</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tMins">00</div>
+          <div class="timer-label">Mins</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tSecs">00</div>
+          <div class="timer-label">Secs</div>
+        </div>
+      </div>
+      <button class="btn-glow" onclick="handleRegister()">✨ Claim Early Access / Apply Now</button>
+    </div>
   </header>
 
-  <div class="stats-bar">
-    <div class="stat-card">
-      <div class="stat-num" id="statVisions">0</div>
-      <div class="stat-label">Active Visions</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" id="statSteps">0</div>
-      <div class="stat-label">Steps Completed</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" id="statProgress">0%</div>
-      <div class="stat-label">Overall Momentum</div>
-    </div>
-  </div>
-
   <main class="container">
-    <!-- 1. Interactive Vision Board -->
+    <!-- 1. Interactive Wing Matcher Quiz -->
     <section>
-      <div class="section-header">
-        <h2>🎯 My Vision Board & Action Roadmap</h2>
-        <button class="btn-primary" onclick="toggleForm()">+ New Vision</button>
-      </div>
+      <div class="sec-tag">Interactive Quiz</div>
+      <h2>⚡ Find Your Youth Vision Wing</h2>
+      <p class="sec-sub">Answer 4 quick questions to unlock your custom Youth Vision Member Pass.</p>
+      <div id="quizContainer"></div>
+    </section>
 
-      <div class="form-box" id="visionForm">
-        <div class="form-row">
-          <input type="text" id="vTitle" placeholder="Vision title (e.g., Launch a Student Debate Club)" />
-          <select id="vCategory">
-            <option value="Leadership & Policy">Leadership & Policy</option>
-            <option value="Tech & Innovation">Tech & Innovation</option>
-            <option value="Social Impact">Social Impact</option>
-            <option value="Academics & Research">Academics & Research</option>
-            <option value="Creative & Media">Creative & Media</option>
-          </select>
+    <!-- 2. Daily Youth Hot-Take Poll -->
+    <section>
+      <div class="sec-tag">Community Pulse</div>
+      <h2>🔥 Youth Hot-Take Poll</h2>
+      <p class="sec-sub">Tap your stance to see where the Youth Vision community stands today.</p>
+      <div class="poll-question">
+        “Should high school students have a formal voting seat on city youth & education councils?”
+      </div>
+      <div id="pollContainer"></div>
+    </section>
+
+    <!-- 3. Core Team & Open Leadership Roles -->
+    <section>
+      <div class="sec-tag">Leadership & Recruitment</div>
+      <h2>👥 Meet the Squad & Open Roles</h2>
+      <p class="sec-sub">Core team leads and leadership spots opening in the Dec 9–15 intake.</p>
+      <div class="cards-grid">
+        <div class="role-card">
+          <div>
+            <span class="role-pill">Founder & Lead</span>
+            <h3>Zain</h3>
+            <p>Vision, strategy, MUN & youth policy initiatives.</p>
+          </div>
         </div>
-        <input type="text" id="vSteps" placeholder="Action steps separated by commas (e.g., Draft proposal, Recruit 5 peers, Host first session)" />
-        <button class="btn-primary" onclick="addVision()">Save to Vision Board</button>
+        <div class="role-card">
+          <div>
+            <span class="role-pill">Media Head</span>
+            <h3>Imad</h3>
+            <p>Visual identity, pop-collage drops, and digital storytelling.</p>
+          </div>
+        </div>
+        <div class="role-card open-role">
+          <div>
+            <span class="role-pill hiring">Open Role • Dec 9</span>
+            <h3>Research Lead</h3>
+            <p>Lead policy briefs, debate prep guides, and youth reports.</p>
+          </div>
+          <button class="btn-secondary" onclick="applyRole('Research Lead')">Apply for Role →</button>
+        </div>
+        <div class="role-card open-role">
+          <div>
+            <span class="role-pill hiring">Open Role • Dec 9</span>
+            <h3>Marketing Head</h3>
+            <p>Grow campus reach, reels campaigns, and partner collabs.</p>
+          </div>
+          <button class="btn-secondary" onclick="applyRole('Marketing Head')">Apply for Role →</button>
+        </div>
       </div>
-
-      <div class="vision-grid" id="visionGrid"></div>
-    </section>
-
-    <!-- 2. Skill & Opportunity Compass -->
-    <section>
-      <div class="section-header">
-        <h2>🧭 Skill & Opportunity Compass</h2>
-      </div>
-      <div class="track-tabs" id="trackTabs"></div>
-      <div class="track-panel" id="trackPanel"></div>
-    </section>
-
-    <!-- 3. Youth Voices & Big Ideas Wall -->
-    <section>
-      <div class="section-header">
-        <h2>💡 Youth Voices & Big Ideas Wall</h2>
-      </div>
-      <div class="form-row">
-        <input type="text" id="ideaText" placeholder="Share a bold youth initiative or project idea..." />
-        <input type="text" id="ideaAuthor" placeholder="Your Name / Handle" />
-      </div>
-      <button class="btn-primary" onclick="postIdea()">Post Idea</button>
-      <div class="idea-list" id="ideaList"></div>
     </section>
   </main>
 
   <script>
-    // Service Worker Registration for PWA
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+    // Replace this URL with your Google Form link whenever it's ready!
+    const REGISTRATION_URL = "mailto:me.zain0809@gmail.com?subject=Youth%20Vision%20Application";
+
+    // 1. Live Countdown to Dec 9, 2026
+    const targetDate = new Date("2026-12-09T00:00:00+05:30").getTime();
+    function updateTimer() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownStatus").textContent = "🟢 REGISTRATIONS ARE LIVE NOW (DEC 9 – DEC 15)!";
+        ["tDays", "tHours", "tMins", "tSecs"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("tDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("tHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("tMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("tSecs").textContent = String(s).padStart(2, "0");
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 2. Confetti Effect
+    function fireConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b", "#38bdf8"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
     }
 
-    // Default Data
-    const defaultVisions = [
+    function handleRegister() {
+      fireConfetti();
+      setTimeout(() => {
+        window.location.href = REGISTRATION_URL;
+      }, 650);
+    }
+
+    function applyRole(roleName) {
+      fireConfetti();
+      setTimeout(() => {
+        window.location.href = `mailto:me.zain0809@gmail.com?subject=${encodeURIComponent("Youth Vision Role Application: " + roleName)}`;
+      }, 600);
+    }
+
+    // 3. Interactive Wing Matcher Quiz
+    const questions = [
       {
-        id: 1,
-        title: "Build Youth Vision Community",
-        category: "Leadership & Policy",
-        steps: [
-          { text: "Finalize team roles & branding", done: true },
-          { text: "Open youth registrations", done: true },
-          { text: "Host first youth roundtable", done: false }
+        q: "1. Your squad is launching a major youth summit. What do you claim first?",
+        opts: [
+          { text: "🎤 Moderating the debate floor & drafting the agenda", wing: "policy" },
+          { text: "🎨 Designing the posters, reels & visual aesthetic", wing: "media" },
+          { text: "📢 Getting 100+ students signed up & hyping the crowd", wing: "outreach" },
+          { text: "💻 Building the event website, QR passes & live polls", wing: "tech" }
         ]
       },
       {
-        id: 2,
-        title: "Win Best Delegate at National MUN",
-        category: "Academics & Research",
-        steps: [
-          { text: "Research country foreign policy", done: true },
-          { text: "Draft crisp opening speech & GSL", done: false },
-          { text: "Lead bloc draft resolution", done: false }
+        q: "2. Pick your ideal weekend power move:",
+        opts: [
+          { text: "Winning Best Delegate with a clutch Point of Order", wing: "policy" },
+          { text: "Editing a clean pop-collage graphic until it's 10/10", wing: "media" },
+          { text: "Connecting student leaders across different schools", wing: "outreach" },
+          { text: "Shipping a web app straight to your iPhone home screen", wing: "tech" }
+        ]
+      },
+      {
+        q: "3. Which superpower fits your style best?",
+        opts: [
+          { text: "Sharp arguments & rapid-fire rebuttals", wing: "policy" },
+          { text: "Turning raw ideas into scroll-stopping visuals", wing: "media" },
+          { text: "High-energy leadership & team coordination", wing: "outreach" },
+          { text: "Turning complex problems into smooth digital tools", wing: "tech" }
+        ]
+      },
+      {
+        q: "4. What should Youth Vision's next big drop be?",
+        opts: [
+          { text: "A youth policy whitepaper & mock parliament", wing: "policy" },
+          { text: "A documentary & spotlight series on young builders", wing: "media" },
+          { text: "Inter-school roundtables & volunteer drives", wing: "outreach" },
+          { text: "An interactive Youth Vision mobile hub", wing: "tech" }
         ]
       }
     ];
 
-    const tracks = [
-      {
-        name: "Public Policy & Leadership",
-        habit: "Read 1 global affairs brief daily and write a 3-point rebuttal.",
-        project: "Organize a youth mock parliament or local civic awareness drive.",
-        templateTitle: "Lead a Youth Policy Forum",
-        templateSteps: "Pick 2 pressing youth topics, Invite 15 student delegates, Publish a youth whitepaper"
+    const wingProfiles = {
+      policy: {
+        title: "Policy & MUN Strategist",
+        desc: "Built for the floor. You turn sharp research, diplomacy, and structured arguments into real decisions."
       },
-      {
-        name: "Tech & AI Builders",
-        habit: "Spend 25 minutes daily building or debugging a small web/code prototype.",
-        project: "Launch a lightweight utility app that solves a school or community problem.",
-        templateTitle: "Ship My First Web App",
-        templateSteps: "Sketch core features, Build working prototype, Test with 10 peers"
+      media: {
+        title: "Media & Visual Creator",
+        desc: "The aesthetic engine. You craft the posters, edits, and visual stories that make Youth Vision unforgettable."
       },
-      {
-        name: "Media & Storytelling",
-        habit: "Analyze 1 high-impact campaign graphic or short documentary every week.",
-        project: "Run a digital spotlight series featuring young changemakers.",
-        templateTitle: "Launch Youth Spotlight Series",
-        templateSteps: "Design visual templates, Interview 3 young leaders, Publish weekly reels"
+      outreach: {
+        title: "Outreach & Community Catalyst",
+        desc: "The connector. You bring people together, build momentum, and turn ideas into packed rooms."
       },
-      {
-        name: "Climate & Sustainability",
-        habit: "Track and reduce one single-use resource habit each week.",
-        project: "Start a campus waste-audit or green-zone restoration challenge.",
-        templateTitle: "Campus Zero-Waste Sprint",
-        templateSteps: "Audit school plastic usage, Pitch eco-swaps to principal, Run 2-week challenge"
+      tech: {
+        title: "Tech & Digital Builder",
+        desc: "Future in motion. You code, prototype, and build the digital platforms powering Youth Vision."
       }
-    ];
+    };
 
-    const defaultIdeas = [
-      { id: 101, author: "Youth Vision Team", text: "Create a peer-mentorship network connecting high schoolers with student researchers and MUN leaders.", votes: 24 },
-      { id: 102, author: "Aarav S.", text: "Host weekend civic hackathons where teenagers pitch solutions for city traffic and clean parks.", votes: 17 }
-    ];
+    let qIndex = 0;
+    let scores = { policy: 0, media: 0, outreach: 0, tech: 0 };
+    let playerName = localStorage.getItem("yv_pass_name") || "";
+    let savedWing = localStorage.getItem("yv_pass_wing") || "";
 
-    // State
-    let visions = JSON.parse(localStorage.getItem('yv_visions')) || defaultVisions;
-    let ideas = JSON.parse(localStorage.getItem('yv_ideas')) || defaultIdeas;
-    let activeTrack = 0;
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
 
-    function saveState() {
-      localStorage.setItem('yv_visions', JSON.stringify(visions));
-      localStorage.setItem('yv_ideas', JSON.stringify(ideas));
-      renderVisions();
-      renderIdeas();
-    }
-
-    // Vision Board Functions
-    function toggleForm() {
-      document.getElementById('visionForm').classList.toggle('open');
-    }
-
-    function addVision() {
-      const title = document.getElementById('vTitle').value.trim();
-      const category = document.getElementById('vCategory').value;
-      const rawSteps = document.getElementById('vSteps').value.trim();
-
-      if (!title) return alert("Please enter a vision title.");
-
-      const steps = rawSteps
-        ? rawSteps.split(',').map(s => ({ text: s.trim(), done: false })).filter(s => s.text)
-        : [{ text: "Define first milestone", done: false }];
-
-      visions.unshift({ id: Date.now(), title, category, steps });
-      document.getElementById('vTitle').value = '';
-      document.getElementById('vSteps').value = '';
-      toggleForm();
-      saveState();
-    }
-
-    function toggleStep(visionId, stepIndex) {
-      const v = visions.find(item => item.id === visionId);
-      if (v) {
-        v.steps[stepIndex].done = !v.steps[stepIndex].done;
-        saveState();
-      }
-    }
-
-    function deleteVision(visionId) {
-      visions = visions.filter(item => item.id !== visionId);
-      saveState();
-    }
-
-    function renderVisions() {
-      const grid = document.getElementById('visionGrid');
-      grid.innerHTML = '';
-
-      let totalSteps = 0;
-      let completedSteps = 0;
-
-      visions.forEach(v => {
-        const doneCount = v.steps.filter(s => s.done).length;
-        totalSteps += v.steps.length;
-        completedSteps += doneCount;
-        const pct = v.steps.length ? Math.round((doneCount / v.steps.length) * 100) : 0;
-
-        const card = document.createElement('div');
-        card.className = 'vision-card';
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="tag">${v.category}</span>
-              <button class="delete-btn" onclick="deleteVision(${v.id})" title="Delete">✕</button>
+      if (savedWing && wingProfiles[savedWing]) {
+        const profile = wingProfiles[savedWing];
+        const passCode = "YV-" + Math.abs((playerName || "MEMBER").split("").reduce((a, c) => a + c.charCodeAt(0), 104));
+        box.innerHTML = `
+          <div class="member-pass">
+            <div class="pass-top">
+              <div class="pass-brand">
+                <img src="./IMG_6594.jpeg" alt="YV" />
+                <span>Youth Vision Pass</span>
+              </div>
+              <span class="pass-id">${passCode}</span>
             </div>
-            <h3>${v.title}</h3>
+            <div class="pass-name">${playerName || "Youth Vision Builder"}</div>
+            <div class="pass-wing">⚡ ${profile.title}</div>
+            <p class="pass-desc">${profile.desc}</p>
           </div>
-          <ul class="checklist">
-            ${v.steps.map((step, idx) => `
-              <li class="${step.done ? 'done' : ''}" onclick="toggleStep(${v.id}, ${idx})">
-                <input type="checkbox" ${step.done ? 'checked' : ''} />
-                <span>${step.text}</span>
-              </li>
-            `).join('')}
-          </ul>
-          <div>
-            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-bottom:4px;">
-              <span>Progress</span>
-              <span>${pct}%</span>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-          </div>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.8rem;">📸 Screenshot your pass and tag <strong>@GEM.YOUTH</strong>!</p>
+          <button class="btn-secondary" style="width:100%;" onclick="resetQuiz()">↻ Retake Quiz</button>
         `;
-        grid.appendChild(card);
-      });
+        return;
+      }
 
-      document.getElementById('statVisions').textContent = visions.length;
-      document.getElementById('statSteps').textContent = `${completedSteps}/${totalSteps}`;
-      document.getElementById('statProgress').textContent = totalSteps ? `${Math.round((completedSteps / totalSteps) * 100)}%` : '0%';
-    }
+      if (qIndex === 0 && !playerName) {
+        box.innerHTML = `
+          <input type="text" id="nameInput" placeholder="Enter your first name for your Member Pass..." />
+          <button class="btn-glow" onclick="startQuiz()">Start Wing Quiz →</button>
+        `;
+        return;
+      }
 
-    // Skill Compass Functions
-    function renderCompass() {
-      const tabs = document.getElementById('trackTabs');
-      tabs.innerHTML = tracks.map((t, idx) => `
-        <button class="btn-outline ${idx === activeTrack ? 'active' : ''}" onclick="selectTrack(${idx})">
-          ${t.name}
-        </button>
-      `).join('');
-
-      const current = tracks[activeTrack];
-      document.getElementById('trackPanel').innerHTML = `
-        <h3>${current.name}</h3>
-        <div class="track-meta">
-          <p><strong>⚡ Daily Micro-Habit:</strong> ${current.habit}</p>
-          <p style="margin-top:0.4rem;"><strong>🚀 Starter Project:</strong> ${current.project}</p>
+      const current = questions[qIndex];
+      const pct = ((qIndex + 1) / questions.length) * 100;
+      box.innerHTML = `
+        <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
+        <div class="quiz-q">${current.q}</div>
+        <div class="quiz-options">
+          ${current.opts.map(o => `
+            <button class="quiz-opt" onclick="pickOption('${o.wing}')">${o.text}</button>
+          `).join("")}
         </div>
-        <button class="btn-primary" onclick="useTemplate()">+ Add Starter Project to Vision Board</button>
       `;
     }
 
-    function selectTrack(idx) {
-      activeTrack = idx;
-      renderCompass();
+    function startQuiz() {
+      const val = document.getElementById("nameInput").value.trim();
+      playerName = val || "Youth Vision Builder";
+      localStorage.setItem("yv_pass_name", playerName);
+      renderQuiz();
     }
 
-    function useTemplate() {
-      const t = tracks[activeTrack];
-      const steps = t.templateSteps.split(',').map(s => ({ text: s.trim(), done: false }));
-      visions.unshift({
-        id: Date.now(),
-        title: t.templateTitle,
-        category: t.name,
-        steps
-      });
-      saveState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function pickOption(wing) {
+      scores[wing]++;
+      qIndex++;
+      if (qIndex >= questions.length) {
+        const topWing = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+        savedWing = topWing;
+        localStorage.setItem("yv_pass_wing", topWing);
+        fireConfetti();
+      }
+      renderQuiz();
     }
 
-    // Community Wall Functions
-    function postIdea() {
-      const text = document.getElementById('ideaText').value.trim();
-      const author = document.getElementById('ideaAuthor').value.trim() || "Youth Builder";
-      if (!text) return;
-
-      ideas.unshift({ id: Date.now(), author, text, votes: 1 });
-      document.getElementById('ideaText').value = '';
-      saveState();
+    function resetQuiz() {
+      qIndex = 0;
+      scores = { policy: 0, media: 0, outreach: 0, tech: 0 };
+      savedWing = "";
+      playerName = "";
+      localStorage.removeItem("yv_pass_wing");
+      localStorage.removeItem("yv_pass_name");
+      renderQuiz();
     }
 
-    function upvoteIdea(id) {
-      const item = ideas.find(i => i.id === id);
-      if (item) {
-        item.votes += 1;
-        saveState();
+    // 4. Interactive Hot-Take Poll
+    let pollVotes = JSON.parse(localStorage.getItem("yv_poll_votes")) || { yes: 38, no: 11 };
+    let userVoted = localStorage.getItem("yv_user_voted") || "";
+
+    function renderPoll() {
+      const total = pollVotes.yes + pollVotes.no;
+      const yesPct = Math.round((pollVotes.yes / total) * 100);
+      const noPct = 100 - yesPct;
+      const box = document.getElementById("pollContainer");
+
+      box.innerHTML = `
+        <button class="poll-choice" onclick="votePoll('yes')">
+          <div class="poll-fill" style="width:${userVoted ? yesPct : 0}%"></div>
+          <span class="poll-label">${userVoted === 'yes' ? '✅ ' : ''}Strongly Agree — Youth deserve real voice</span>
+          <span class="poll-pct">${userVoted ? yesPct + '%' : 'Vote'}</span>
+        </button>
+        <button class="poll-choice" onclick="votePoll('no')">
+          <div class="poll-fill pink" style="width:${userVoted ? noPct : 0}%"></div>
+          <span class="poll-label">${userVoted === 'no' ? '✅ ' : ''}Advisory Only — Keep voting to elected boards</span>
+          <span class="poll-pct">${userVoted ? noPct + '%' : 'Vote'}</span>
+        </button>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:0.35rem;">
+          ${total} youth votes cast ${userVoted ? '• Thanks for voting!' : '• Tap an option to reveal results'}
+        </div>
+      `;
+    }
+
+    function votePoll(choice) {
+      if (!userVoted) {
+        pollVotes[choice]++;
+        userVoted = choice;
+        localStorage.setItem("yv_poll_votes", JSON.stringify(pollVotes));
+        localStorage.setItem("yv_user_voted", choice);
+        fireConfetti();
+        renderPoll();
       }
     }
 
-    function renderIdeas() {
-      const list = document.getElementById('ideaList');
-      list.innerHTML = ideas.map(item => `
-        <div class="idea-item">
-          <div>
-            <div class="idea-author">@${item.author}</div>
-            <div>${item.text}</div>
-          </div>
-          <button class="upvote-btn" onclick="upvoteIdea(${item.id})">
-            ▲ ${item.votes}
-          </button>
-        </div>
-      `).join('');
-    }
-
-    // Initialize
-    renderVisions();
-    renderCompass();
-    renderIdeas();
+    renderQuiz();
+    renderPoll();
   </script>
 </body>
 </html>

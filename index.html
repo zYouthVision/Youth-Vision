@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Vision — Youth in Focus, Future in Motion</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-light: #1e293b;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #f43f5e;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #27354f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #6366f1 50%, #ec4899 100%);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p.tagline {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      max-width: 960px;
+      margin: -1.5rem auto 2rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #818cf8;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    /* Buttons & Inputs */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-outline.active,
+    .btn-outline:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Add Vision Form */
+    .form-box {
+      background: var(--surface-light);
+      padding: 1.1rem;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .form-box.open {
+      display: block;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* Vision Cards Grid */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1rem;
+    }
+
+    .vision-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0.15rem 0.4rem;
+    }
+
+    .delete-btn:hover {
+      color: var(--accent);
+    }
+
+    .vision-card h3 {
+      font-size: 1.08rem;
+      margin-top: 0.4rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .checklist li.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--teal);
+    }
+
+    .progress-wrap {
+      background: var(--bg);
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.25s ease;
+    }
+
+    /* Skill Compass */
+    .track-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .track-panel {
+      background: var(--surface-light);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+    }
+
+    .track-panel h3 {
+      color: #38bdf8;
+      margin-bottom: 0.4rem;
+    }
+
+    .track-meta {
+      margin: 0.75rem 0 1rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Community Wall */
+    .idea-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .idea-item {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .idea-author {
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .upvote-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .upvote-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    @media (max-width: 600px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Youth in Focus • Future in Motion</span>
+    <h1>Youth Vision</h1>
+    <p class="tagline" id="dailySpark">Turn bold ideas into real-world impact, one step at a time.</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" id="statVisions">0</div>
+      <div class="stat-label">Active Visions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statSteps">0</div>
+      <div class="stat-label">Steps Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statProgress">0%</div>
+      <div class="stat-label">Overall Momentum</div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. Interactive Vision Board -->
+    <section>
+      <div class="section-header">
+        <h2>🎯 My Vision Board & Action Roadmap</h2>
+        <button class="btn-primary" onclick="toggleForm()">+ New Vision</button>
+      </div>
+
+      <div class="form-box" id="visionForm">
+        <div class="form-row">
+          <input type="text" id="vTitle" placeholder="Vision title (e.g., Launch a Student Debate Club)" />
+          <select id="vCategory">
+            <option value="Leadership & Policy">Leadership & Policy</option>
+            <option value="Tech & Innovation">Tech & Innovation</option>
+            <option value="Social Impact">Social Impact</option>
+            <option value="Academics & Research">Academics & Research</option>
+            <option value="Creative & Media">Creative & Media</option>
+          </select>
+        </div>
+        <input type="text" id="vSteps" placeholder="Action steps separated by commas (e.g., Draft proposal, Recruit 5 peers, Host first session)" />
+        <button class="btn-primary" onclick="addVision()">Save to Vision Board</button>
+      </div>
+
+      <div class="vision-grid" id="visionGrid"></div>
+    </section>
+
+    <!-- 2. Skill & Opportunity Compass -->
+    <section>
+      <div class="section-header">
+        <h2>🧭 Skill & Opportunity Compass</h2>
+      </div>
+      <div class="track-tabs" id="trackTabs"></div>
+      <div class="track-panel" id="trackPanel"></div>
+    </section>
+
+    <!-- 3. Youth Voices & Big Ideas Wall -->
+    <section>
+      <div class="section-header">
+        <h2>💡 Youth Voices & Big Ideas Wall</h2>
+      </div>
+      <div class="form-row">
+        <input type="text" id="ideaText" placeholder="Share a bold youth initiative or project idea..." />
+        <input type="text" id="ideaAuthor" placeholder="Your Name / Handle" />
+      </div>
+      <button class="btn-primary" onclick="postIdea()">Post Idea</button>
+      <div class="idea-list" id="ideaList"></div>
+    </section>
+  </main>
+
+  <script>
+    // Service Worker Registration for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Default Data
+    const defaultVisions = [
+      {
+        id: 1,
+        title: "Build Youth Vision Community",
+        category: "Leadership & Policy",
+        steps: [
+          { text: "Finalize team roles & branding", done: true },
+          { text: "Open youth registrations", done: true },
+          { text: "Host first youth roundtable", done: false }
+        ]
+      },
+      {
+        id: 2,
+        title: "Win Best Delegate at National MUN",
+        category: "Academics & Research",
+        steps: [
+          { text: "Research country foreign policy", done: true },
+          { text: "Draft crisp opening speech & GSL", done: false },
+          { text: "Lead bloc draft resolution", done: false }
+        ]
+      }
+    ];
+
+    const tracks = [
+      {
+        name: "Public Policy & Leadership",
+        habit: "Read 1 global affairs brief daily and write a 3-point rebuttal.",
+        project: "Organize a youth mock parliament or local civic awareness drive.",
+        templateTitle: "Lead a Youth Policy Forum",
+        templateSteps: "Pick 2 pressing youth topics, Invite 15 student delegates, Publish a youth whitepaper"
+      },
+      {
+        name: "Tech & AI Builders",
+        habit: "Spend 25 minutes daily building or debugging a small web/code prototype.",
+        project: "Launch a lightweight utility app that solves a school or community problem.",
+        templateTitle: "Ship My First Web App",
+        templateSteps: "Sketch core features, Build working prototype, Test with 10 peers"
+      },
+      {
+        name: "Media & Storytelling",
+        habit: "Analyze 1 high-impact campaign graphic or short documentary every week.",
+        project: "Run a digital spotlight series featuring young changemakers.",
+        templateTitle: "Launch Youth Spotlight Series",
+        templateSteps: "Design visual templates, Interview 3 young leaders, Publish weekly reels"
+      },
+      {
+        name: "Climate & Sustainability",
+        habit: "Track and reduce one single-use resource habit each week.",
+        project: "Start a campus waste-audit or green-zone restoration challenge.",
+        templateTitle: "Campus Zero-Waste Sprint",
+        templateSteps: "Audit school plastic usage, Pitch eco-swaps to principal, Run 2-week challenge"
+      }
+    ];
+
+    const defaultIdeas = [
+      { id: 101, author: "Youth Vision Team", text: "Create a peer-mentorship network connecting high schoolers with student researchers and MUN leaders.", votes: 24 },
+      { id: 102, author: "Aarav S.", text: "Host weekend civic hackathons where teenagers pitch solutions for city traffic and clean parks.", votes: 17 }
+    ];
+
+    // State
+    let visions = JSON.parse(localStorage.getItem('yv_visions')) || defaultVisions;
+    let ideas = JSON.parse(localStorage.getItem('yv_ideas')) || defaultIdeas;
+    let activeTrack = 0;
+
+    function saveState() {
+      localStorage.setItem('yv_visions', JSON.stringify(visions));
+      localStorage.setItem('yv_ideas', JSON.stringify(ideas));
+      renderVisions();
+      renderIdeas();
+    }
+
+    // Vision Board Functions
+    function toggleForm() {
+      document.getElementById('visionForm').classList.toggle('open');
+    }
+
+    function addVision() {
+      const title = document.getElementById('vTitle').value.trim();
+      const category = document.getElementById('vCategory').value;
+      const rawSteps = document.getElementById('vSteps').value.trim();
+
+      if (!title) return alert("Please enter a vision title.");
+
+      const steps = rawSteps
+        ? rawSteps.split(',').map(s => ({ text: s.trim(), done: false })).filter(s => s.text)
+        : [{ text: "Define first milestone", done: false }];
+
+      visions.unshift({ id: Date.now(), title, category, steps });
+      document.getElementById('vTitle').value = '';
+      document.getElementById('vSteps').value = '';
+      toggleForm();
+      saveState();
+    }
+
+    function toggleStep(visionId, stepIndex) {
+      const v = visions.find(item => item.id === visionId);
+      if (v) {
+        v.steps[stepIndex].done = !v.steps[stepIndex].done;
+        saveState();
+      }
+    }
+
+    function deleteVision(visionId) {
+      visions = visions.filter(item => item.id !== visionId);
+      saveState();
+    }
+
+    function renderVisions() {
+      const grid = document.getElementById('visionGrid');
+      grid.innerHTML = '';
+
+      let totalSteps = 0;
+      let completedSteps = 0;
+
+      visions.forEach(v => {
+        const doneCount = v.steps.filter(s => s.done).length;
+        totalSteps += v.steps.length;
+        completedSteps += doneCount;
+        const pct = v.steps.length ? Math.round((doneCount / v.steps.length) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'vision-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="tag">${v.category}</span>
+              <button class="delete-btn" onclick="deleteVision(${v.id})" title="Delete">✕</button>
+            </div>
+            <h3>${v.title}</h3>
+          </div>
+          <ul class="checklist">
+            ${v.steps.map((step, idx) => `
+              <li class="${step.done ? 'done' : ''}" onclick="toggleStep(${v.id}, ${idx})">
+                <input type="checkbox" ${step.done ? 'checked' : ''} />
+                <span>${step.text}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-bottom:4px;">
+              <span>Progress</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('statVisions').textContent = visions.length;
+      document.getElementById('statSteps').textContent = `${completedSteps}/${totalSteps}`;
+      document.getElementById('statProgress').textContent = totalSteps ? `${Math.round((completedSteps / totalSteps) * 100)}%` : '0%';
+    }
+
+    // Skill Compass Functions
+    function renderCompass() {
+      const tabs = document.getElementById('trackTabs');
+      tabs.innerHTML = tracks.map((t, idx) => `
+        <button class="btn-outline ${idx === activeTrack ? 'active' : ''}" onclick="selectTrack(${idx})">
+          ${t.name}
+        </button>
+      `).join('');
+
+      const current = tracks[activeTrack];
+      document.getElementById('trackPanel').innerHTML = `
+        <h3>${current.name}</h3>
+        <div class="track-meta">
+          <p><strong>⚡ Daily Micro-Habit:</strong> ${current.habit}</p>
+          <p style="margin-top:0.4rem;"><strong>🚀 Starter Project:</strong> ${current.project}</p>
+        </div>
+        <button class="btn-primary" onclick="useTemplate()">+ Add Starter Project to Vision Board</button>
+      `;
+    }
+
+    function selectTrack(idx) {
+      activeTrack = idx;
+      renderCompass();
+    }
+
+    function useTemplate() {
+      const t = tracks[activeTrack];
+      const steps = t.templateSteps.split(',').map(s => ({ text: s.trim(), done: false }));
+      visions.unshift({
+        id: Date.now(),
+        title: t.templateTitle,
+        category: t.name,
+        steps
+      });
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Community Wall Functions
+    function postIdea() {
+      const text = document.getElementById('ideaText').value.trim();
+      const author = document.getElementById('ideaAuthor').value.trim() || "Youth Builder";
+      if (!text) return;
+
+      ideas.unshift({ id: Date.now(), author, text, votes: 1 });
+      document.getElementById('ideaText').value = '';
+      saveState();
+    }
+
+    function upvoteIdea(id) {
+      const item = ideas.find(i => i.id === id);
+      if (item) {
+        item.votes += 1;
+        saveState();
+      }
+    }
+
+    function renderIdeas() {
+      const list = document.getElementById('ideaList');
+      list.innerHTML = ideas.map(item => `
+        <div class="idea-item">
+          <div>
+            <div class="idea-author">@${item.author}</div>
+            <div>${item.text}</div>
+          </div>
+          <button class="upvote-btn" onclick="upvoteIdea(${item.id})">
+            ▲ ${item.votes}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Initialize
+    renderVisions();
+    renderCompass();
+    renderIdeas();
+  </script>
+</body>
+</html>

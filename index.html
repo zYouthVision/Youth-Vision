@@ -481,7 +481,7 @@
     <div class="daily-drop-pill" id="dailyDateLabel">✨ Daily Drop</div>
 
     <div class="countdown-card">
-      <div class="countdown-title" id="countdownStatus">🚀 Registrations Open Dec 9 – Dec 15, 2026</div>
+      <div class="countdown-title" id="countdownStatus">🟢 REGISTRATIONS ARE LIVE • CLOSES DEC 15 AT 11:59 PM</div>
       <div class="timer-grid">
         <div class="timer-box">
           <div class="timer-num" id="tDays">00</div>
@@ -599,14 +599,14 @@
     document.getElementById("dailySpark").textContent = dailySparks[daySeed % dailySparks.length];
     document.getElementById("dailyDateLabel").textContent = `✨ ${formattedDate} Edition • Refreshes Daily`;
 
-    // 1. Live Countdown to Dec 9, 2026
-    const targetDate = new Date("2026-12-09T00:00:00+05:30").getTime();
+    // 1. Live Countdown to Dec 15, 2026 (11:59:59 PM IST)
+    const targetDate = new Date("2026-12-15T23:59:59+05:30").getTime();
     function updateTimer() {
       const now = Date.now();
       const diff = targetDate - now;
 
       if (diff <= 0) {
-        document.getElementById("countdownStatus").textContent = "🟢 REGISTRATIONS ARE LIVE NOW (DEC 9 – DEC 15)!";
+        document.getElementById("countdownStatus").textContent = "🔒 REGISTRATIONS FOR THIS INTAKE ARE CLOSED";
         ["tDays", "tHours", "tMins", "tSecs"].forEach(id => document.getElementById(id).textContent = "00");
         return;
       }
